@@ -1,0 +1,13 @@
+-- 1. Create a new user
+CREATE USER 'Rahul'@'localhost'
+IDENTIFIED BY 'Rahul@123';
+
+-- 2. Grant privileges to the user
+GRANT SELECT, INSERT, UPDATE
+ON Company.Employee
+TO 'Rahul'@'localhost';
+
+-- 3. Revoke one privilege (INSERT)
+REVOKE INSERT
+ON Company.Employee
+FROM 'Rahul'@'localhost';
