@@ -1,0 +1,29 @@
+
+-- 1. Create Employees table
+CREATE TABLE Employees (
+    EmpID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Department VARCHAR(50),
+    Salary INT,
+    JoinDate DATE
+);
+
+-- 2. Insert 5 records into Employees table
+INSERT INTO Employees
+(EmpID, Name, Department, Salary, JoinDate)
+VALUES
+(101, 'Rahul', 'HR', 30000, '2024-01-15'),
+(102, 'Amit', 'IT', 40000, '2023-05-20'),
+(103, 'Priya', 'HR', 35000, '2024-03-10'),
+(104, 'Neha', 'Finance', 45000, '2022-08-12'),
+(105, 'Rohit', 'HR', 32000, '2023-11-25');
+
+-- 3. Create View_HR_Employees
+-- Show only EmpID, Name and Salary of HR employees
+CREATE VIEW View_HR_Employees AS
+SELECT EmpID, Name, Salary
+FROM Employees
+WHERE Department = 'HR';
+
+-- 4. Display all records from the view
+SELECT * FROM View_HR_Employees;
