@@ -1,0 +1,57 @@
+
+-- 1. Create Princevast table
+CREATE TABLE princevast (
+    productid INT PRIMARY KEY,
+    productname VARCHAR(50),
+    quantity INT,
+    price INT
+);
+
+-- 2. Rename productid column to srno
+ALTER TABLE princevast
+RENAME COLUMN productid TO srno;
+
+-- 3. Add a new productid column
+ALTER TABLE princevast
+ADD productid INT;
+
+-- 4. Create Prductinfo table
+CREATE TABLE prductinfo (
+    productid INT PRIMARY KEY,
+    productaddress VARCHAR(50),
+    productfabric VARCHAR(50)
+);
+
+-- 5. Insert records into Princevast table
+INSERT INTO princevast
+(srno, productname, quantity, price, productid)
+VALUES
+(1, 'sareecotton', 2, 850, 1),
+(2, 'kadhaisaree', 8, 950, 1),
+(3, 'suit', 10, 550, 2),
+(4, 'shirt', 1, 250, 3),
+(5, 'paint', 4, 1000, 3);
+
+-- 6. Insert records into Prductinfo table
+INSERT INTO prductinfo
+(productid, productaddress, productfabric)
+VALUES
+(1, 'surat', 'zimichu'),
+(2, 'ghaziabad', 'cotton'),
+(3, 'gorakhpur', 'nylon');
+
+-- 7. Create a view using two tables without JOIN keyword
+CREATE VIEW showtrend AS
+SELECT
+    princevast.productname,
+    princevast.price,
+    prductinfo.productfabric
+FROM princevast, prductinfo
+WHERE princevast.productid = prductinfo.productid;
+
+-- 8. Display all records from the view
+SELECT * FROM showtrend;
+
+-- 9. Display products having price greater than 200
+SELECT * FROM showtrend
+WHERE price > 200;
