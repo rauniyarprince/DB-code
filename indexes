@@ -1,0 +1,137 @@
+
+-- =====================================
+-- 1. CREATE DATABASE
+-- =====================================
+
+CREATE DATABASE company_db;
+
+USE company_db;
+
+
+-- =====================================
+-- 2. CREATE TABLE
+-- =====================================
+
+CREATE TABLE Employee (
+    Emp_ID INT PRIMARY KEY,
+    Name VARCHAR(100),
+    Email VARCHAR(100),
+    Department VARCHAR(50),
+    Salary DECIMAL(10,2)
+);
+
+
+-- =====================================
+-- 3. INSERT RECORDS
+-- =====================================
+
+INSERT INTO Employee
+(Emp_ID, Name, Email, Department, Salary)
+VALUES
+(1, 'Rahul', 'rahul@gmail.com', 'IT', 50000),
+(2, 'Amit', 'amit@gmail.com', 'HR', 40000),
+(3, 'Priya', 'priya@gmail.com', 'IT', 60000),
+(4, 'Neha', 'neha@gmail.com', 'Finance', 45000),
+(5, 'Raj', 'raj@gmail.com', 'HR', 55000),
+(6, 'Simran', 'simran@gmail.com', 'IT', 70000);
+
+
+-- =====================================
+-- 4. DISPLAY ALL RECORDS
+-- =====================================
+
+SELECT * FROM Employee;
+
+
+-- =====================================
+-- 5. CREATE SINGLE COLUMN INDEX
+-- =====================================
+
+CREATE INDEX idx_name
+ON Employee(Name);
+
+
+-- =====================================
+-- 6. CREATE INDEX ON DEPARTMENT
+-- =====================================
+
+CREATE INDEX idx_department
+ON Employee(Department);
+
+
+-- =====================================
+-- 7. CREATE UNIQUE INDEX
+-- =====================================
+
+CREATE UNIQUE INDEX idx_email
+ON Employee(Email);
+
+
+-- =====================================
+-- 8. CREATE COMPOSITE INDEX
+-- =====================================
+
+CREATE INDEX idx_dept_salary
+ON Employee(Department, Salary);
+
+
+-- =====================================
+-- 9. USE INDEX THROUGH SELECT QUERY
+-- =====================================
+
+SELECT *
+FROM Employee
+WHERE Department = 'IT';
+
+
+SELECT *
+FROM Employee
+WHERE Name = 'Rahul';
+
+
+SELECT *
+FROM Employee
+WHERE Email = 'amit@gmail.com';
+
+
+SELECT *
+FROM Employee
+WHERE Department = 'IT'
+AND Salary > 50000;
+
+
+-- =====================================
+-- 10. CHECK INDEX USAGE
+-- =====================================
+
+EXPLAIN
+SELECT *
+FROM Employee
+WHERE Department = 'IT';
+
+
+-- =====================================
+-- 11. DISPLAY ALL INDEXES
+-- =====================================
+
+SHOW INDEX FROM Employee;
+
+
+-- =====================================
+-- 12. DROP INDEX
+-- =====================================
+
+-- DROP INDEX idx_name ON Employee;
+
+-- DROP INDEX idx_department ON Employee;
+
+-- DROP INDEX idx_email ON Employee;
+
+-- DROP INDEX idx_dept_salary ON Employee;
+
+
+-- =====================================
+-- 13. DISPLAY FINAL TABLE
+-- =====================================
+
+SELECT * FROM Employee;
