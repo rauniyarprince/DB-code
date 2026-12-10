@@ -1,0 +1,121 @@
+
+-- 1. TABLES BANANA (CREATE TABLE)
+
+
+-- Student table banayi gayi hai; 'add' ke bajay 'address' column name liya gaya hai
+CREATE TABLE Student (
+  id INT PRIMARY KEY,
+  name VARCHAR(50),
+  address VARCHAR(50),
+  deptid INT
+);
+
+-- Department table banayi gayi hai jisme deptid primary key hai
+CREATE TABLE department (
+  deptid INT PRIMARY KEY,
+  deptname VARCHAR(50),
+  deptlocation VARCHAR(50)
+);
+
+
+-- 2. DATA INSERT KARNA (INSERT INTO)
+
+
+-- Student table mein 5 sample records insert kiye gaye hain
+INSERT INTO Student (id, name, address, deptid)
+VALUES
+  (1, 'Prince', '12 MG Road, Delhi', 101),
+  (2, 'Aarav', '45 Park Street, Kolkata', 102),
+  (3, 'Ananya', '78 Brigade Road, Bengaluru', 101),
+  (4, 'Rohan', '19 Civil Lines, Jaipur', 103),
+  (5, 'Priya', '33 Banjara Hills, Hyderabad', 104);
+
+-- Department table mein 4 departments insert kiye gaye hain
+INSERT INTO department (deptid, deptname, deptlocation)
+VALUES
+  (101, 'SOCA', 'AI Block'),
+  (102, 'Computer Science', 'Tech Block'),
+  (103, 'Electronics', 'ECE Block'),
+  (104, 'Mechanical', 'Mech Block');
+
+
+-- 3. FOREIGN KEY & ALTER TABLE NOTES
+
+-- NOTE (SQLite): SQLite mein ALTER TABLE ... ADD CONSTRAINT kaam nahi karta.
+-- Agar foreign key chahiye to CREATE TABLE ke waqt define karein ya table recreate karein.
+-- MySQL / PostgreSQL / SQL Server mein yeh line kaam karegi:
+-- ALTER TABLE Student
+-- ADD CONSTRAINT fkdept
+-- FOREIGN KEY (deptid) REFERENCES department(deptid);
+
+-- NOTE: 'pr' column pehle add nahi hua hai, isliye rename karne par error aayega.
+-- Pehle 'pr' column add karein, phir rename karein:
+ALTER TABLE department ADD COLUMN pr INT;
+ALTER TABLE department RENAME COLUMN pr TO re;
+
+-- NOTE: Agar 'r' naam ka table pehle se bana hai to hi yeh chalega; warna error aayega:
+-- ALTER TABLE r RENAME TO Department;
+
+
+
+-- 4. AGGREGATE FUNCTIONS & ORDER BY
+
+
+-- deptid ka average nikalne ke liye
+SELECT AVG(deptid) AS avg_deptid FROM department;
+
+-- deptid ka total sum nikalne ke liye
+SELECT SUM(deptid) AS total_deptid FROM department;
+
+-- Sabse chhota (minimum) deptid nikalne ke liye
+SELECT MIN(deptid) AS min_deptid FROM department;
+
+-- Sabse bada (maximum) deptid nikalne ke liye
+SELECT MAX(deptid) AS max_deptid FROM department;
+
+-- Department rows ko deptname ke hisaab se ascending (A-Z) order mein dikhane ke liye
+SELECT * FROM department
+ORDER BY deptname ASC;
+
+
+
+-- 5. FILTERING, GROUPING & SORTING FIX
+
+-- AAPKI PURANI QUERY MEIN YEH GALTI THI:
+-- select *from student where id > 103 group by as filterdata , order by ascending ;
+-- 1) 'GROUP BY as filterdata' galat syntax hai
+-- 2) 'ORDER BY ascending' mein column name (jaise id) aur 'ASC' aana chahiye
+-- 3) Sample data mein id 1 se 5 tak hai, isliye id > 103 par 0 rows aayengi
+
+-- Sahi query (id > 103 ke liye):
+SELECT *
+FROM student
+WHERE id > 103
+ORDER BY id ASC;
+
+
+-- 6. COLUMN DROP, ADD & MARKS UPDATE
+
+
+-- 're' column hatane ke liye (SQLite 3.35+ aur modern SQL dialects mein supported)
+ALTER TABLE department DROP COLUMN re;
+
+-- Student table mein 'stumark' column add karne ke liye
+ALTER TABLE student ADD COLUMN stumark INT;
+
+-- Har student ke alag-alag marks update karne ke liye
+UPDATE student SET stumark = 95 WHERE id = 1;
+UPDATE student SET stumark = 85 WHERE id = 2;
+UPDATE student SET stumark = 71 WHERE id = 3;
+UPDATE student SET stumark = 55 WHERE id = 4;
+UPDATE student SET stumark = 63 WHERE id = 5;
+
+
+-- 7. FINAL AVERAGE QUERY WITH GROUP BY & DESC
+
+-- Jin students ke stumark 20 se zyada hain, unka name-wise average nikal kar Z-A order mein dikhata hai
+SELECT name, AVG(stumark) AS filterstu
+FROM student
+WHERE stumark > 20
+GROUP BY name
+ORDER BY name DESC;
