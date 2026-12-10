@@ -1,0 +1,60 @@
+-- 1. Department table create karna
+CREATE TABLE Dept (
+  deptid INT PRIMARY KEY,
+  teacher VARCHAR(50),
+  subject VARCHAR(50)
+);
+
+-- 2. Student table create karna (deptid foreign key Dept ko reference karta hai)
+CREATE TABLE Stu (
+  id INT PRIMARY KEY,
+  name VARCHAR(50),
+  subject VARCHAR(50),
+  address VARCHAR(50),
+  deptid INT,
+  CONSTRAINT ftkey FOREIGN KEY (deptid) REFERENCES Dept(deptid)
+);
+
+-- 3. Dept table mein sample data insert karna
+INSERT INTO Dept (deptid, teacher, subject)
+VALUES
+  (101, 'Dr. Sharma', 'SQL'),
+  (102, 'Prof. Verma', 'Python'),
+  (103, 'Dr. Nair', 'Electronics'),
+  (104, 'Prof. Das', 'DBMS');
+
+-- 4. Stu table mein sample data insert karna
+INSERT INTO Stu (id, name, subject, address, deptid)
+VALUES
+  (1, 'Prince', 'SQL', 'Delhi', 101),
+  (2, 'Aarav', 'Python', 'Kolkata', 102),
+  (3, 'Ananya', 'DBMS', 'Bengaluru', 104),
+  (4, 'Rohan', 'Java', 'Jaipur', 103),
+  (5, 'Priya', 'C++', 'Hyderabad', NULL),
+  (6, 'Karan', 'SQL', 'Pune', 101);
+
+-- 5. LEFT JOIN: Saare students ke subjects (chahe deptid match ho ya NULL)
+SELECT s.subject
+FROM Stu s
+LEFT JOIN Dept d
+  ON s.deptid = d.deptid;
+
+-- 6. EXCEPT: Stu ke subjects jo Dept mein nahi hain ('Java', 'C++')
+SELECT subject FROM Stu
+EXCEPT
+SELECT subject FROM Dept;
+
+-- 7. UNION: Dono ke subjects ek saath, duplicate rows hatakar
+SELECT subject FROM Stu
+UNION
+SELECT subject FROM Dept;
+
+-- 8. UNION ALL: Dono ke subjects ek saath, saare duplicates ke saath
+SELECT subject FROM Stu
+UNION ALL
+SELECT subject FROM Dept;
+
+-- 9. INTERSECT: Dono tables mein common subjects ('SQL', 'Python', 'DBMS')
+SELECT subject FROM Stu
+INTERSECT
+SELECT subject FROM Dept;
