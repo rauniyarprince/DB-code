@@ -11,3 +11,12 @@ TO 'Rahul'@'localhost';
 REVOKE INSERT
 ON Company.Employee
 FROM 'Rahul'@'localhost';
+
+REVOKE INSERT
+ON Company.Employee
+FROM 'Rahul'@'localhost';
+
+REVOKE INSERT
+ON Company.Employee
+FROM 'Rahul'@'localhost';
+
