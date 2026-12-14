@@ -1,0 +1,41 @@
+-- 1. Create database
+CREATE DATABASE college;
+
+-- 2. Select database
+USE college;
+
+-- 3. Create table
+CREATE TABLE students (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50),
+    age INT,
+    course VARCHAR(50),
+    marks INT
+);
+
+-- 4. Insert data
+INSERT INTO students (name, age, course, marks)
+VALUES ('Rahul', 20, 'BCA', 85);
+
+-- 5. Display all records
+SELECT * FROM students;
+
+-- 6. Find students scoring above 75
+SELECT * FROM students
+WHERE marks > 75;
+
+-- 7. Update student marks
+UPDATE students
+SET marks = 90
+WHERE id = 1;
+
+-- 8. Sort students by marks
+SELECT * FROM students
+ORDER BY marks DESC;
+
+-- 9. Count total students
+SELECT COUNT(*) FROM students;
+
+-- 10. Delete a student
+DELETE FROM students
+WHERE id = 1;
