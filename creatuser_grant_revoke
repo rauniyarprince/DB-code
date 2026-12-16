@@ -7,7 +7,7 @@ GRANT SELECT, INSERT, UPDATE
 ON Company.Employee
 TO 'Rahul'@'localhost';
 
--- 3. Revoke one privilege (INSERT)
+-- 3. Revoke one    privilege (INSERT)
 REVOKE INSERT
 ON Company.Employee
 FROM 'Rahul'@'localhost';
